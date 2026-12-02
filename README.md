@@ -69,6 +69,7 @@ For Kaggle and Colab (GPU, uploading data, saving outputs), see [`docs/STUDENT_S
 |---|---|---|
 | `scripts/aerial.py` | Trains or predicts with [Ultralytics YOLO](https://docs.ultralytics.com/) on a YOLO-format dataset | Untested on real data; `imgsz` (input size) fixed at 640 |
 | `scripts/audit_aerial_split.py` | Checks a split CSV: no image twice, no flight in two splits | Untested on real data |
+| `scripts/aerial_box_stats.py` | Box-size, tiling, packing and split statistics behind [`docs/PATH_A_TRAINING.md`](docs/PATH_A_TRAINING.md); needs only annotation files | Reproduces the doc's numbers |
 | `data/templates/aerial-split.csv` | Blank split table (`image,group,split`) | Template |
 
 **Get started**

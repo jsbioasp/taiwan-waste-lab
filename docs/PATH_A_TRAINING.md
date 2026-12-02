@@ -125,8 +125,8 @@ Composing tiles works for training: cutting each litter region out with a 32 px 
 | Litter regions, after merging overlaps | 3,096 | 2,885 | 3,301 | 2,397 |
 | Regions too big for a 640 canvas | 15 | 34 | 371 | 466 |
 | Share of image pixels kept | 1.7% | 3.0% | 19.7% | 25.8% |
-| Canvases needed for the regions that fit | 293 | 594 | 481 | 587 |
-| Canvases per image | 0.38 | 0.77 | 0.41 | 0.49 |
+| Canvases needed for the regions that fit | 293 | 594 | 480 | 575 |
+| Canvases per image | 0.38 | 0.77 | 0.40 | 0.48 |
 
 For UAVVaste that's 73× fewer canvases than a 20% overlap grid, and about 10× fewer pixels than one 1280 pass per image, while keeping full resolution. HAIDA saves less: its litter covers far more of each frame, and 11% of its regions (371) outgrow a 640 canvas.
 
@@ -162,3 +162,14 @@ Start with a short GPU run: it prices every other experiment in Kaggle or Colab 
 - **Keeping the originals:** storing the 3 GB of full-resolution images on Drive would make tiling possible without re-downloading. Is that worth the space?
 - **When to move to HAIDA:** UAVVaste is practice for Path A. How many UAVVaste experiments before switching to the real dataset?
 - **The coco8 practice run:** coco8 is an 8-image subset of COCO train2017, which the pretrained model already learned from, so a high mAP there shows no learning. Score the model before training as well, so the difference is visible.
+
+## Reproducing these numbers
+
+Every number here comes from [`scripts/aerial_box_stats.py`](../scripts/aerial_box_stats.py) in the repo. It needs only the annotation files, not the images; the download commands are at the top of the script.
+
+| Section | Command |
+| --- | --- |
+| Measured facts, Comparison with COCO and HAIDA (TACO included) | `python scripts/aerial_box_stats.py sizes` |
+| Tiling in numbers, Tiling analysis | `python scripts/aerial_box_stats.py tiling` |
+| Composed tiles | `python scripts/aerial_box_stats.py packing` |
+| Claims to probe: the official split mixes batches | `python scripts/aerial_box_stats.py split` |
