@@ -82,6 +82,8 @@ python scripts/aerial.py train --data /path/to/data.yaml --device 0          # o
 python scripts/aerial.py predict --model runs/aerial/train/weights/best.pt --source some_images/ --device cpu
 ```
 
+**Proposed training approaches:** [`docs/PATH_A_TRAINING.md`](docs/PATH_A_TRAINING.md) measures how small the litter is at each input size (UAVVaste and HAIDA against COCO), compares whole-image, tiled and packed training, and lists the experiments to run first.
+
 **To-dos**
 - [ ] Pascal VOC → YOLO converter, with a visual check of the converted boxes
 - [ ] A script that builds a flight-level split into `aerial-split.csv`
@@ -289,6 +291,7 @@ The spectra code (`prepare-spectra`, `configs/toy-spectra.json`, the 1-D CNN and
 |---|---|
 | [`docs/PREREQS.md`](docs/PREREQS.md) | You've picked a path: one week of prep for it, with linked lectures, a tutorial and a small project |
 | [`docs/PATHS.md`](docs/PATHS.md) | You're choosing a path: ways in, open questions, model menus, ground rules, glossary |
+| [`docs/PATH_A_TRAINING.md`](docs/PATH_A_TRAINING.md) | You're on Path A and planning training: input size, tiling, packing, experiments to run |
 | [`docs/LOG.md`](docs/LOG.md) | You want to know what's been tried. Add to it as you go. |
 | [`docs/STUDENT_START.md`](docs/STUDENT_START.md) | You're setting up Kaggle, Colab or your laptop |
 | [`docs/DATASETS.md`](docs/DATASETS.md) | You're downloading or preparing a dataset |

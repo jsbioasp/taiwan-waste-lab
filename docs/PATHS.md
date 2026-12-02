@@ -20,6 +20,8 @@ The ground rules at the bottom apply to every path.
 
 **Prep:** [one week on object detection](PREREQS.md#path-a-prep--object-detection)
 
+**Proposed training approaches:** [dataset comparison and normalization](PATH_A_TRAINING.md): how small the litter is at each input size compared with COCO, tiling and packing at full resolution, and the experiments to run first.
+
 **What's already here:**
 - [HAIDA and HAIDA2](https://github.com/LiaoSteve/HAIDA-Trash-Dataset-High-Resolution-Aerial-image), drone photos of Taiwan's coast from [National Taiwan Ocean University](https://www.ntou.edu.tw/) (NTOU): 1,710 frames from 18 flights, 8,037 boxes labelled `garbage` or `bottle`. Labels are in Pascal VOC format (one XML file of boxes per image). See `LOG.md` for the full breakdown.
 - `scripts/aerial.py` (trains or predicts with [YOLO](https://docs.ultralytics.com/), a fast object detector) and `scripts/audit_aerial_split.py` (checks for leakage). It's set up for Ultralytics YOLO11 (`yolo11n.pt`), but other detectors, and other litter datasets to learn from, are laid out in [Models to choose from](#models-to-choose-from-path-a) below.
