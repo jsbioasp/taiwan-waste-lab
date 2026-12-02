@@ -25,6 +25,7 @@ The ground rules at the bottom apply to every path.
 **What's already here:**
 - [HAIDA and HAIDA2](https://github.com/LiaoSteve/HAIDA-Trash-Dataset-High-Resolution-Aerial-image), drone photos of Taiwan's coast from [National Taiwan Ocean University](https://www.ntou.edu.tw/) (NTOU): 1,710 frames from 18 flights, 8,037 boxes labelled `garbage` or `bottle`. Labels are in Pascal VOC format (one XML file of boxes per image). See `LOG.md` for the full breakdown.
 - `scripts/aerial.py` (trains or predicts with [YOLO](https://docs.ultralytics.com/), a fast object detector) and `scripts/audit_aerial_split.py` (checks for leakage). It's set up for Ultralytics YOLO11 (`yolo11n.pt`), but other detectors, and other litter datasets to learn from, are laid out in [Models to choose from](#models-to-choose-from-path-a) below.
+- [`notebooks/pathA_03_pretrained_fp_profile.ipynb`](../notebooks/pathA_03_pretrained_fp_profile.ipynb) ([Open in Colab](https://colab.research.google.com/github/jsbioasp/taiwan-waste-lab/blob/main/notebooks/pathA_03_pretrained_fp_profile.ipynb)): the baseline before any fine-tuning. It measures how the COCO-pretrained YOLO26n behaves on UAVVaste test images: precision, recall, false boxes per image, and which COCO classes it fires on. It needs the converted dataset from `pathA_02`, which isn't in the repo yet.
 - Kaggle for free GPU training.
 
 **Ways in:**

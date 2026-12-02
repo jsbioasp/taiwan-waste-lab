@@ -70,6 +70,7 @@ For Kaggle and Colab (GPU, uploading data, saving outputs), see [`docs/STUDENT_S
 | `scripts/aerial.py` | Trains or predicts with [Ultralytics YOLO](https://docs.ultralytics.com/) on a YOLO-format dataset | Untested on real data; `imgsz` (input size) fixed at 640 |
 | `scripts/audit_aerial_split.py` | Checks a split CSV: no image twice, no flight in two splits | Untested on real data |
 | `scripts/aerial_box_stats.py` | Box-size, tiling, packing and split statistics behind [`docs/PATH_A_TRAINING.md`](docs/PATH_A_TRAINING.md); needs only annotation files | Reproduces the doc's numbers |
+| [`notebooks/pathA_03_pretrained_fp_profile.ipynb`](notebooks/pathA_03_pretrained_fp_profile.ipynb) ([Open in Colab](https://colab.research.google.com/github/jsbioasp/taiwan-waste-lab/blob/main/notebooks/pathA_03_pretrained_fp_profile.ipynb)) | Baseline before fine-tuning: how the COCO-pretrained YOLO26n behaves on UAVVaste test images (precision, recall, false boxes per image, which COCO classes it fires on) | Needs the converted UAVVaste dataset from `pathA_02`, not in the repo yet; no saved outputs |
 | `data/templates/aerial-split.csv` | Blank split table (`image,group,split`) | Template |
 
 **Get started**
@@ -242,7 +243,7 @@ To download a file, request a read token from `https://planetarycomputer.microso
 | `data/samples/`, `data/snapshots/`, `data/templates/` | Small real data, dataset metadata records, blank CSVs |
 | `data/raw/`, `data/processed/`, `runs/` | Git-ignored: downloads, prepared data, run outputs |
 | `tests/` | 8 unit tests |
-| `notebooks/hosted-starter.ipynb` | A thin Colab/Kaggle launcher |
+| `notebooks/` | `hosted-starter.ipynb` (a thin Colab/Kaggle launcher) and Path A experiment notebooks, named `pathA_NN_topic.ipynb` |
 | [`course-notebooks/`](course-notebooks/README.md) | 23 notebooks from the AI & Python course that the prep weeks point back to, each with an Open-in-Colab link (M05/M06 ones need the course data bundles) |
 | `docs/` | Paths, log, setup, dataset notes, validation record (see [Docs](#docs)) |
 | `research/` | The original research notes. Useful leads, but **unverified** (see `research/README.md`) |
